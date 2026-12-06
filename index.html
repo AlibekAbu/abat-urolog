@@ -64,10 +64,15 @@ nav a:hover{color:var(--accent)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .where{margin:22px 0 0;font-size:15px;color:var(--muted)}
 .photo{position:relative}
-.photo img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;box-shadow:0 30px 60px -30px rgba(20,49,59,.45)}
+.photo::before{content:"";position:absolute;left:6%;right:6%;top:14%;bottom:0;border-radius:50% 50% 32px 32px / 38% 38% 32px 32px;background:radial-gradient(120% 90% at 50% 10%,#CFEDE8 0,#A9DDD6 55%,#7FC8BF 100%)}
+.photo img{position:relative;width:100%;height:auto;display:block;filter:drop-shadow(0 24px 30px rgba(20,49,59,.18))}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 26px;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.35;color:var(--muted)}
+.stats b{display:block;font:600 19px/1.15 var(--display);color:var(--accent-d);margin-bottom:4px}
+@media(min-width:1100px){.stats{grid-template-columns:repeat(4,1fr)}.stats b{font-size:17px}}
 .badge{position:absolute;left:-18px;bottom:28px;background:var(--surface);border-radius:16px;padding:14px 18px;box-shadow:0 12px 30px -12px rgba(20,49,59,.35);font-size:14px;line-height:1.35}
 .badge b{display:block;font:600 24px/1 var(--display);color:var(--accent)}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.photo{order:-1;max-width:420px}.badge{left:12px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:28px}.photo{order:-1;max-width:300px;margin:0 auto;width:100%}}
 
 /* topics */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
@@ -98,6 +103,22 @@ nav a:hover{color:var(--accent)}
 .awards div{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:15px}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr}.timeline li{grid-template-columns:90px 1fr}}
 
+/* mo */
+.mo{padding:0;background:var(--ink);color:#fff}
+.mo-grid{display:grid;grid-template-columns:5fr 7fr;align-items:stretch}
+.mo-text{padding:72px 48px 72px max(24px,calc((100vw - 1120px)/2 + 24px));align-self:center}
+.mo .kicker{color:#7FD3C9}
+.mo h2,.mo .lead{color:#fff}
+.mo p{color:rgba(255,255,255,.78)}
+.mo-grid img{width:100%;height:100%;min-height:520px;object-fit:cover;object-position:35% 40%;display:block}
+@media(max-width:860px){.mo-grid{grid-template-columns:1fr}.mo-grid img{order:-1;min-height:0;aspect-ratio:4/3}.mo-text{padding:36px 20px 44px}}
+/* prep */
+.prep{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.prep>div{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.prep h3{margin:0 0 12px;font:600 19px/1.25 var(--display)}
+.prep ul{margin:0;padding-left:20px}
+.prep li{margin:6px 0;color:var(--muted)}
+@media(max-width:760px){.prep{grid-template-columns:1fr}}
 /* steps */
 .steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:28px}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0}
@@ -199,20 +220,20 @@ footer .warn{font:600 15px var(--body);color:var(--ink);text-transform:uppercase
       <p class="kicker">Уролог-андролог в Астане</p>
       <h1>Джумагулов Абат Абуович</h1>
       <p class="lead">Мужское здоровье - тема, которую часто откладывают. На приёме можно спокойно рассказать всё как есть и уйти с понятным планом лечения.</p>
-      <ul class="facts">
-        <li><b>33 года</b> стажа</li>
-        <li>Врач <b>высшей категории</b></li>
-        <li>Бывший <b>главный уролог МО РК</b></li>
+      <ul class="stats">
+        <li><b>33 года</b>в урологии и хирургии</li>
+        <li><b>Высшая</b>врачебная категория</li>
+        <li><b>Главный уролог</b>Минобороны РК в прошлом</li>
+        <li><b>Первым</b>внедрил эндоурологию в военной медицине РК</li>
       </ul>
       <div class="ctas">
         <a class="btn btn-wa" href="https://wa.me/77017811107?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B8%D1%91%D0%BC." rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg>Записаться в WhatsApp</a>
-        <a class="btn btn-ghost" href="tel:+77017811107">Позвонить</a>
+        <a class="btn btn-ghost" href="#about">Познакомиться с врачом</a>
       </div>
       <p class="where">Астана, ул. Шокана Уалиханова, 3/1 · первичный приём 17 000 ₸ · пишите мне напрямую</p>
     </div>
     <div class="photo">
-      <img src="img/hero.jpg" alt="Уролог-андролог Абат Джумагулов" width="900" height="975">
-      <div class="badge"><b>33 года</b>в урологии и хирургии</div>
+      <img src="img/hero-cut.webp" alt="Уролог-андролог Абат Джумагулов" width="900" height="975">
     </div>
   </div>
 </section>
@@ -299,6 +320,18 @@ footer .warn{font:600 15px var(--body);color:var(--ink);text-transform:uppercase
   </div>
 </section>
 
+<section class="mo">
+  <div class="mo-grid">
+    <div class="mo-text">
+      <p class="kicker">Военная медицина</p>
+      <h2>Главный уролог Министерства обороны Казахстана</h2>
+      <p class="lead">Руководил урологическим отделением Главного военного клинического госпиталя.</p>
+      <p>Первым в военной медицине МО РК внедрил высокотехнологичные эндоурологические операции: ТУР мочевого пузыря и простаты, перкутанную лазерную хирургию почек, лапароскопию, РИРХ, реконструктивно-пластические операции.</p>
+    </div>
+    <img src="img/operating.jpg" alt="Абат Джумагулов в операционной" width="1600" height="1194" loading="lazy">
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <p class="kicker">Как проходит приём</p>
@@ -310,6 +343,27 @@ footer .warn{font:600 15px var(--body);color:var(--ink);text-transform:uppercase
         <li><b>План</b><small>Объясняет причину простыми словами и вместе с вами выбирает лечение: от наблюдения до операции.</small></li>
       </ol>
       <img src="img/uzi.jpg?v=2" alt="Абат Джумагулов у аппарата УЗИ" width="1200" height="1200" loading="lazy">
+    </div>
+    <div class="prep">
+      <div>
+        <h3>Что взять с собой</h3>
+        <ul>
+          <li>Прошлые анализы и заключения врачей</li>
+          <li>Выписки из больницы, если лечились</li>
+          <li>Результаты УЗИ, КТ или МРТ</li>
+          <li>Список лекарств, которые принимаете сейчас</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Что можно спросить у врача</h3>
+        <ul>
+          <li>Почему это случилось?</li>
+          <li>Какие обследования нужны и зачем?</li>
+          <li>Какие есть варианты лечения?</li>
+          <li>Что можно делать самому дома?</li>
+          <li>Когда прийти на повторный приём?</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -439,7 +493,7 @@ document.getElementById("bookForm").addEventListener("submit",function(e){
 });
 (function(){
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var sel=".hero .kicker,.hero h1,.hero .lead,.facts li,.ctas,.where,.photo,main h2,main .kicker,main .lead,.card,.timeline li,.awards div,.steps li,.steps-grid img,.about-grid>img,details,.note";
+  var sel=".hero .kicker,.hero h1,.hero .lead,.stats li,.ctas,.where,.photo,main h2,main .kicker,main .lead,.card,.timeline li,.awards div,.steps li,.steps-grid img,.about-grid>img,details,.note,.mo h2,.mo .kicker,.mo p,.mo-grid img,.prep>div";
   var els=[].slice.call(document.querySelectorAll(sel));
   if(reduce||!("IntersectionObserver" in window)){return}
   var seen=[];
